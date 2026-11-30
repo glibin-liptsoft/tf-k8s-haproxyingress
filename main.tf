@@ -8,6 +8,7 @@ locals {
       service_annotations       = var.service_annotations
       load_balancer_ip          = var.load_balancer_ip
       src_ip_header             = var.src_ip_header
+      global_config_snippet     = var.global_config_snippet
       log_format                = var.log_format
       tolerations               = var.tolerations
       affinity                  = var.affinity

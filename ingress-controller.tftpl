@@ -29,8 +29,12 @@ controller:
         %{~ else ~}
         log-format: "%ci:%cp [%tr] %ft %b/%s %TR/%Tw/%Tc/%Tr/%Ta %ST %B %CC %CS %tsc %ac/%fc/%bc/%sc/%rc %sq/%bq %hr %hs \"%HM %[var(txn.base)] %HV\""
         %{~ endif ~}
-        %{ if src_ip_header != "" ~}
+        %{~ if src_ip_header != "" ~}
         src-ip-header: "${src_ip_header}"
+        %{~ endif ~}
+        %{~ if global_config_snippet != "" ~}
+        global-config-snippet: |
+            ${indent(12, global_config_snippet)}
         %{~ endif ~}
 
     service:

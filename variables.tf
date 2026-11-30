@@ -108,3 +108,17 @@ variable "custom_helm_values" {
   default     = ""
   description = "Custom YAML helm values"
 }
+
+variable "global_config_snippet" {
+  description = <<EOF
+    For global-config-snippet params in configmap
+    Ref: https://www.haproxy.com/documentation/kubernetes-ingress/community/configuration-reference/configmap/#global-config-snippet
+    Example value:
+      - key: app
+        operator: Equal
+        value: infra
+        effect: NoSchedule
+  EOF
+  type        = string
+  default     = ""
+}
