@@ -49,6 +49,7 @@ variable "service_annotations" {
 variable "load_balancer_ip" {
   type        = string
   description = "IP address for creating LoadBalancer with NLB, on k8s"
+  default = ""
 }
 
 variable "src_ip_header" {
@@ -121,4 +122,10 @@ variable "global_config_snippet" {
   EOF
   type        = string
   default     = ""
+}
+
+variable "service_monitor_enable" {
+  type        = bool
+  default     = "false"
+  description = "Enable Service for prometheus metrics"
 }

@@ -12,6 +12,7 @@ locals {
       log_format                = var.log_format
       tolerations               = var.tolerations
       affinity                  = var.affinity
+      service_monitor_enable    = var.service_monitor_enable
     })
 }
 resource "kubernetes_namespace" "this" {

@@ -18,8 +18,8 @@ limitations under the License.
 {{- if not .Values.controller.prometheus.enabled -}}
 {{- fail "controller.serviceMonitor.enabled=true requires controller.prometheus.enabled=true (the controller exposes /metrics only when --prometheus is set)" -}}
 {{- end }}
-apiVersion: monitoring.coreos.com/v1
-kind: ServiceMonitor
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMServiceScrape
 metadata:
   name: {{ include "kubernetes-ingress.serviceMonitorName" . }}
   namespace: {{ include "kubernetes-ingress.namespace" . }}

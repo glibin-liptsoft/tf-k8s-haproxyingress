@@ -53,6 +53,9 @@ controller:
             quic: false
             stat: false
             admin: false
+    
+    serviceMonitor:
+        enabled: ${service_monitor_enable}
 
 %{ if length(affinity) > 0 || length(tolerations) > 0 }
 crdjob:
