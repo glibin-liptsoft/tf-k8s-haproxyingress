@@ -22,6 +22,21 @@ controller:
             address:  "stdout"
             format:   "raw"
             facility: "daemon"
+    resources:
+        limits:
+            %{~ if lim_cpu != "" ~}
+            cpu: ${lim_cpu}
+            %{~ endif ~}
+            %{~ if lim_mem != "" ~}
+            memory: ${lim_mem}
+            %{~ endif ~}
+        requests:
+            %{~ if req_cpu != "" ~}
+            cpu: ${req_cpu}
+            %{~ endif ~}
+            %{~ if req_mem != "" ~}
+            memory: ${req_mem}
+            %{~ endif ~}
 
     config:
         %{~ if log_format != "" ~}

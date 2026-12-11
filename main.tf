@@ -13,6 +13,10 @@ locals {
       tolerations               = var.tolerations
       affinity                  = var.affinity
       service_monitor_enable    = var.service_monitor_enable
+      lim_cpu                 = var.controller_resources.lim_cpu
+      lim_mem                 = var.controller_resources.lim_mem
+      req_cpu                 = var.controller_resources.req_cpu
+      req_mem                 = var.controller_resources.req_mem
     })
 }
 resource "kubernetes_namespace" "this" {

@@ -129,3 +129,19 @@ variable "service_monitor_enable" {
   default     = "false"
   description = "Enable Service for prometheus metrics"
 }
+
+variable "controller_resources" {
+  description = "Resource for controller"
+  type = object({
+    lim_cpu     = optional(string, "")
+    lim_mem     = optional(string, "1Gi")
+    req_cpu     = optional(string, "250m")
+    req_mem     = optional(string, "1Gi")
+  })
+  default = {
+    lim_cpu = ""
+    lim_mem = "1Gi"
+    req_cpu = "250m"
+    req_mem = "1Gi"
+  }
+}
